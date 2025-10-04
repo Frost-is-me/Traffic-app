@@ -11,28 +11,27 @@ const Settings = () => {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
         <p className="text-muted-foreground mt-2">
-          Manage your account settings and preferences.
+          إعدادات الحساب والتفضيلات
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Profile Information</CardTitle>
-          <CardDescription>Update your personal details</CardDescription>
+          <CardTitle>Officer Information</CardTitle>
+          <CardDescription>Update your officer profile details</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" placeholder="Enter your name" defaultValue="John Doe" />
+            <Label htmlFor="name">Officer Name</Label>
+            <Input id="name" placeholder="Enter your name" defaultValue="Ahmed Al-Baghdadi" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="Enter your email"
-              defaultValue="john@example.com"
-            />
+            <Label htmlFor="badge">Badge Number</Label>
+            <Input id="badge" placeholder="Enter badge number" defaultValue="ITP-12345" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="station">Station</Label>
+            <Input id="station" placeholder="Enter station" defaultValue="Baghdad Central" />
           </div>
           <Button>Save Changes</Button>
         </CardContent>
@@ -41,14 +40,14 @@ const Settings = () => {
       <Card>
         <CardHeader>
           <CardTitle>Notifications</CardTitle>
-          <CardDescription>Configure how you receive notifications</CardDescription>
+          <CardDescription>Configure violation and alert notifications</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label htmlFor="push">Push Notifications</Label>
+              <Label htmlFor="push">Violation Alerts</Label>
               <p className="text-sm text-muted-foreground">
-                Receive push notifications on your device
+                Real-time alerts for new violations
               </p>
             </div>
             <Switch id="push" defaultChecked />
@@ -56,22 +55,22 @@ const Settings = () => {
           <Separator />
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label htmlFor="email-notif">Email Notifications</Label>
+              <Label htmlFor="email-notif">Email Reports</Label>
               <p className="text-sm text-muted-foreground">
-                Get notified via email for important updates
+                Daily summary reports via email
               </p>
             </div>
-            <Switch id="email-notif" defaultChecked />
+            <Switch id="email-notif" />
           </div>
           <Separator />
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label htmlFor="sms">SMS Notifications</Label>
+              <Label htmlFor="sms">SMS Alerts</Label>
               <p className="text-sm text-muted-foreground">
-                Receive text messages for critical alerts
+                Critical alerts via SMS
               </p>
             </div>
-            <Switch id="sms" />
+            <Switch id="sms" defaultChecked />
           </div>
         </CardContent>
       </Card>
@@ -85,17 +84,17 @@ const Settings = () => {
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
               <Label htmlFor="dark-mode">Dark Mode</Label>
-              <p className="text-sm text-muted-foreground">Use dark theme for the app</p>
+              <p className="text-sm text-muted-foreground">Enable dark mode theme</p>
             </div>
             <Switch id="dark-mode" />
           </div>
           <Separator />
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label htmlFor="sound">Sound Effects</Label>
-              <p className="text-sm text-muted-foreground">Play sounds for interactions</p>
+              <Label htmlFor="arabic">Arabic Language</Label>
+              <p className="text-sm text-muted-foreground">Use Arabic as primary language</p>
             </div>
-            <Switch id="sound" defaultChecked />
+            <Switch id="arabic" defaultChecked />
           </div>
         </CardContent>
       </Card>

@@ -1,62 +1,62 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
+import { Clock, CheckCircle2, AlertCircle, Car } from "lucide-react";
 
 const historyItems = [
   {
     id: 1,
-    title: "System Update Completed",
-    description: "Version 2.5.0 has been successfully installed",
+    title: "Speeding Violation Resolved",
+    description: "Vehicle exceeded 120 km/h on Baghdad Highway",
     time: "2 hours ago",
-    status: "success",
+    status: "resolved",
     icon: CheckCircle2,
   },
   {
     id: 2,
-    title: "Profile Settings Changed",
-    description: "You updated your notification preferences",
+    title: "Red Light Violation",
+    description: "Traffic light violation at Basra intersection",
     time: "5 hours ago",
-    status: "info",
+    status: "pending",
     icon: AlertCircle,
   },
   {
     id: 3,
-    title: "Failed Login Attempt",
-    description: "Unsuccessful login from unknown device",
+    title: "Vehicle Registration",
+    description: "New vehicle registered in Erbil district",
     time: "1 day ago",
-    status: "error",
-    icon: XCircle,
+    status: "completed",
+    icon: Car,
   },
   {
     id: 4,
-    title: "New Feature Unlocked",
-    description: "You can now access advanced analytics",
+    title: "Illegal Parking Fine",
+    description: "Parking violation on Al-Rasheed Street, Mosul",
     time: "2 days ago",
-    status: "success",
+    status: "resolved",
     icon: CheckCircle2,
   },
   {
     id: 5,
-    title: "Password Changed",
-    description: "Your account password was updated successfully",
+    title: "License Renewal",
+    description: "Driver license renewed in Najaf office",
     time: "3 days ago",
-    status: "success",
-    icon: CheckCircle2,
+    status: "completed",
+    icon: Car,
   },
   {
     id: 6,
-    title: "Maintenance Scheduled",
-    description: "System maintenance planned for next week",
+    title: "Traffic Checkpoint",
+    description: "Routine inspection at Karbala checkpoint",
     time: "4 days ago",
-    status: "info",
-    icon: AlertCircle,
+    status: "completed",
+    icon: CheckCircle2,
   },
 ];
 
 const statusColors = {
-  success: "bg-green-500/10 text-green-500 border-green-500/20",
-  error: "bg-red-500/10 text-red-500 border-red-500/20",
-  info: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+  resolved: "bg-primary/10 text-primary border-primary/20",
+  completed: "bg-primary/10 text-primary border-primary/20",
+  pending: "bg-accent/10 text-accent border-accent/20",
 };
 
 const History = () => {
@@ -65,14 +65,14 @@ const History = () => {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">History</h1>
         <p className="text-muted-foreground mt-2">
-          View your activity timeline and past events.
+          سجل النشاطات والمخالفات المرورية
         </p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Activity Timeline</CardTitle>
-          <CardDescription>All your recent activities and system events</CardDescription>
+          <CardDescription>All traffic violations and activities</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">

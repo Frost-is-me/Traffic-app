@@ -7,43 +7,43 @@ import { useState } from "react";
 const initialNotifications = [
   {
     id: 1,
-    title: "New Message Received",
-    description: "You have a new message from the support team",
+    title: "Speeding Violation Alert",
+    description: "Vehicle exceeded speed limit on Baghdad Highway",
     time: "5 minutes ago",
     read: false,
-    type: "message",
+    type: "violation",
   },
   {
     id: 2,
-    title: "Update Available",
-    description: "A new version of the app is ready to install",
+    title: "License Expiring Soon",
+    description: "Your driver's license will expire in 30 days",
     time: "1 hour ago",
     read: false,
-    type: "update",
+    type: "reminder",
   },
   {
     id: 3,
-    title: "Weekly Report Ready",
-    description: "Your activity report for this week is now available",
+    title: "Fine Payment Received",
+    description: "Payment for violation #12345 has been processed",
     time: "3 hours ago",
     read: true,
-    type: "report",
+    type: "payment",
   },
   {
     id: 4,
-    title: "Security Alert",
-    description: "New login detected from a different location",
+    title: "Traffic Alert",
+    description: "Heavy traffic reported on Al-Rasheed Street",
     time: "1 day ago",
     read: true,
-    type: "security",
+    type: "alert",
   },
   {
     id: 5,
-    title: "Feature Announcement",
-    description: "Check out our new dark mode feature!",
+    title: "Checkpoint Notice",
+    description: "Routine inspection at Karbala checkpoint",
     time: "2 days ago",
     read: true,
-    type: "announcement",
+    type: "notice",
   },
 ];
 
@@ -72,7 +72,7 @@ const Notifications = () => {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Notifications</h1>
           <p className="text-muted-foreground mt-2">
-            Stay updated with your latest notifications.
+            {unreadCount} إشعارات غير مقروءة
           </p>
         </div>
         {unreadCount > 0 && (
@@ -101,6 +101,7 @@ const Notifications = () => {
               <div className="py-8 text-center text-muted-foreground">
                 <Bell className="mx-auto h-12 w-12 opacity-20" />
                 <p className="mt-2">No notifications</p>
+                <p className="text-sm">لا توجد إشعارات جديدة</p>
               </div>
             ) : (
               notifications.map((notification) => (
